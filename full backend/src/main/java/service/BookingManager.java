@@ -488,6 +488,51 @@ public class BookingManager {
         return getStudentDetailsJson(studentId);
     }
 
+    /**
+     * AI booking assistant: answers a student question using the current
+     * facility list and booking statistics as context. Every request is
+     * routed through AIHelper.ask; if the AI service is unavailable the
+     * exception is caught here and a useful non-AI fallback is returned so
+     * the rest of the application keeps working.
+     */
+    public synchronized String getBookingAssistantReply(String question) {
+        String trimmed = question == null ? "" : question.trim();
+        if (trimmed.isEmpty()) {
+            throw new IllegalArgumentException("Question must not be empty.");
+        }
+        if (trimmed.length() > 1000) {
+            trimmed = trimmed.substring(0, 1000);
+        }
+
+        StringBuilder context = new StringBuilder();
+        context.append("You are the booking assistant of a campus facility booking system. ");
+        context.append("Answer the student's question briefly and helpfully using this data. ");
+        context.append("Facilities: ");
+        Facility[] facilityList = getFacilities();
+        for (int i = 0; i < facilityList.length; i++) {
+            if (i > 0) {
+                context.append("; ");
+            }
+            Facility facility = facilityList[i];
+            context.append(facility.getFacilityId()).append(" ")
+                    .append(facility.getName()).append(" (")
+                    .append(facility.getFacilityType()).append(", capacity ")
+                    .append(facility.getCapacity()).append(")");
+        }
+        context.append(". System statistics: ").append(getSystemStatsJson());
+        context.append(" Student question: ").append(trimmed);
+
+        try {
+            return AIHelper.ask(context.toString());
+        } catch (AIServiceException e) {
+            return "The AI assistant is currently unavailable ("
+                    + e.getMessage()
+                    + "). You can still book facilities directly: discussion rooms "
+                    + "allow 3 hours per day, sports courts 2 hours, and lab equipment "
+                    + "4 hours. A credit score of 70 or above is required to book.";
+        }
+    }
+
     public synchronized Facility[] getFacilities() {
         Facility[] result = new Facility[facilityCount];
         for (int i = 0; i < facilityCount; i++) {

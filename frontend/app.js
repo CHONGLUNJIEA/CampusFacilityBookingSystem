@@ -22,8 +22,48 @@
     } catch (error) { throw new Error(error.message || 'Cannot reach the backend.'); }
   }
   function today() { return new Date().toISOString().slice(0, 10); }
-  function showRole(role) { state.role = role; $('#login-gate').hidden = true; $('#student-view').hidden = role !== 'student'; $('#admin-view').hidden = role !== 'admin'; $('#logout-button').hidden = false; }
-  function logout() { state.role = null; state.student = null; state.selectedHours = []; $('#student-view').hidden = true; $('#admin-view').hidden = true; $('#login-gate').hidden = false; $('#student-id').value = ''; $('#admin-password').value = ''; message('#login-message'); }
+  function showRole(role) { state.role = role; $('#login-gate').hidden = true; $('#student-view').hidden = role !== 'student'; $('#admin-view').hidden = role !== 'admin'; $('#logout-button').hidden = false; $('#chat-toggle').hidden = false; }
+  function logout() { state.role = null; state.student = null; state.selectedHours = []; $('#student-view').hidden = true; $('#admin-view').hidden = true; $('#login-gate').hidden = false; $('#student-id').value = ''; $('#admin-password').value = ''; message('#login-message'); $('#chat-toggle').hidden = true; $('#chat-panel').hidden = true; }
+
+  // ---- AI booking assistant chat ----
+  const chatMessages = $('#chat-messages');
+  function addChatMessage(text, sender) {
+    const bubble = document.createElement('div');
+    bubble.className = `chat-message ${sender}`;
+    bubble.textContent = text;
+    chatMessages.append(bubble);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+  async function sendChatQuestion(question) {
+    addChatMessage(question, 'user');
+    const typing = document.createElement('div');
+    typing.className = 'chat-message bot typing';
+    typing.textContent = 'Thinking...';
+    chatMessages.append(typing);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    $('#chat-send').disabled = true;
+    try {
+      const data = await request('/ai-chat', { method: 'POST', body: JSON.stringify({ question }) });
+      typing.remove();
+      addChatMessage(data.reply || 'Sorry, I could not produce an answer.', 'bot');
+    } catch (error) {
+      typing.remove();
+      addChatMessage(`The AI assistant is unavailable right now (${error.message}). You can still book facilities normally.`, 'bot');
+    } finally {
+      $('#chat-send').disabled = false;
+      $('#chat-input').focus();
+    }
+  }
+  $('#chat-toggle').addEventListener('click', () => { $('#chat-panel').hidden = false; $('#chat-toggle').hidden = true; $('#chat-input').focus(); });
+  $('#chat-close').addEventListener('click', () => { $('#chat-panel').hidden = true; $('#chat-toggle').hidden = false; });
+  $('#chat-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const input = $('#chat-input');
+    const question = input.value.trim();
+    if (!question) return;
+    input.value = '';
+    sendChatQuestion(question);
+  });
   function renderFacilities() {
     const select = $('#facility-id');
     select.innerHTML = state.facilities.map(f => `<option value="${f.id}">${f.name} · ${f.capacity} people · max ${maxHoursFor(f)} hr/booking</option>`).join('');

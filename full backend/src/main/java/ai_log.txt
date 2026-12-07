@@ -6,3 +6,19 @@ RESPONSE: FALLBACK: Unable to read config.txt.
 PROMPT: Review these campus facility booking statistics and provide a concise, practical insight for the administrator: {"totalBookings":1,"checkedInCount":0,"checkedInPercentage":0.0,"noShowCount":0,"noShowPercentage":0.0,"peakHour":15,"facilityUsage":{"F02":1}}
 RESPONSE: FALLBACK: Unable to read config.txt.
 ----------------------------------------
+[2026-12-07T18:44:41.922388600]
+PROMPT: You are the booking assistant of a campus facility booking system. Answer the student's question briefly and helpfully using this data. Facilities: F01 Discussion Room 1 (DISCUSSION_ROOM, capacity 6); F02 Discussion Room 2 (DISCUSSION_ROOM, capacity 10); F03 Badminton Court 1 (SPORTS_COURT, capacity 4); F04 Badminton Court 2 (SPORTS_COURT, capacity 4). System statistics: {"totalBookings":0,"checkedInCount":0,"checkedInPercentage":0.0,"noShowCount":0,"noShowPercentage":0.0,"peakHour":-1,"facilityUsage":{}} Student question: How many hours can I book in a discussion room?
+RESPONSE: FALLBACK: Unable to read config.txt.
+----------------------------------------
+[2026-12-07T19:01:32.652534500]
+PROMPT: You are the booking assistant of a campus facility booking system. Answer the student's question briefly and helpfully using this data. Facilities: F01 Discussion Room 1 (DISCUSSION_ROOM, capacity 6); F02 Discussion Room 2 (DISCUSSION_ROOM, capacity 10); F03 Badminton Court 1 (SPORTS_COURT, capacity 4); F04 Badminton Court 2 (SPORTS_COURT, capacity 4). System statistics: {"totalBookings":0,"checkedInCount":0,"checkedInPercentage":0.0,"noShowCount":0,"noShowPercentage":0.0,"peakHour":-1,"facilityUsage":{}} Student question: What facilities are available?
+RESPONSE: FALLBACK: AI service request failed or timed out.
+----------------------------------------
+[2026-12-07T19:28:24.262832900]
+PROMPT: You are the booking assistant of a campus facility booking system. Answer the student's question briefly and helpfully using this data. Facilities: F01 Discussion Room 1 (DISCUSSION_ROOM, capacity 6); F02 Discussion Room 2 (DISCUSSION_ROOM, capacity 10); F03 Badminton Court 1 (SPORTS_COURT, capacity 4); F04 Badminton Court 2 (SPORTS_COURT, capacity 4). System statistics: {"totalBookings":0,"checkedInCount":0,"checkedInPercentage":0.0,"noShowCount":0,"noShowPercentage":0.0,"peakHour":-1,"facilityUsage":{}} Student question: What facilities are available?
+RESPONSE: FALLBACK: AI service returned HTTP status 404.
+----------------------------------------
+[2026-12-07T19:31:13.041865600]
+PROMPT: You are the booking assistant of a campus facility booking system. Answer the student's question briefly and helpfully using this data. Facilities: F01 Discussion Room 1 (DISCUSSION_ROOM, capacity 6); F02 Discussion Room 2 (DISCUSSION_ROOM, capacity 10); F03 Badminton Court 1 (SPORTS_COURT, capacity 4); F04 Badminton Court 2 (SPORTS_COURT, capacity 4). System statistics: {"totalBookings":0,"checkedInCount":0,"checkedInPercentage":0.0,"noShowCount":0,"noShowPercentage":0.0,"peakHour":-1,"facilityUsage":{}} Student question: What facilities are available and how long can I book them?
+RESPONSE: We have four facilities available: Discussion Room 1 (capacity 6), Discussion Room 2 (capacity 10), Badminton Court 1 (capacity 4), and Badminton Court 2 (capacity 4). You can book them for up to 2 hours per session.
+----------------------------------------

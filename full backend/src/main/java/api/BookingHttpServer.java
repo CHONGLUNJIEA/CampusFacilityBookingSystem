@@ -76,7 +76,8 @@ public class BookingHttpServer {
                 || "/api/attendance".equals(path)
                 || "/api/admin/credit".equals(path)
                 || "/api/admin/delete-booking".equals(path)
-                || "/api/student/history/delete".equals(path))) {
+                || "/api/student/history/delete".equals(path)
+                || "/api/ai-chat".equals(path))) {
             Parameters bodyParameters = parseJsonRequestBody(exchange);
             for (int i = 0; i < bodyParameters.paramCount; i++) {
                 parameters.putParam(bodyParameters.keys[i], bodyParameters.values[i]);
@@ -145,6 +146,10 @@ public class BookingHttpServer {
                     required(parameters, "studentId"),
                     integerParameter(parameters, "newScore"),
                     reason));
+        } else if ("/api/ai-chat".equals(path) && "POST".equalsIgnoreCase(method)) {
+            String reply = bookingManager.getBookingAssistantReply(
+                    required(parameters, "question"));
+            sendJson(exchange, 200, "{\"reply\":" + jsonString(reply) + "}");
         } else if (isKnownPath(path)) {
             exchange.getResponseHeaders().set("Allow", allowedMethods(path));
             sendJson(exchange, 405, errorJson("Method not allowed."));
@@ -251,7 +256,8 @@ public class BookingHttpServer {
                 || "/api/stats".equals(path)
                 || "/api/ai-insights".equals(path)
                 || "/api/student".equals(path)
-                || "/api/admin/credit".equals(path);
+                || "/api/admin/credit".equals(path)
+                || "/api/ai-chat".equals(path);
     }
 
     private static String allowedMethods(String path) {
@@ -270,7 +276,8 @@ public class BookingHttpServer {
         if ("/api/attendance".equals(path)
                 || "/api/admin/delete-booking".equals(path)
                 || "/api/student/history/delete".equals(path)
-                || "/api/simulate-timeout".equals(path)) {
+                || "/api/simulate-timeout".equals(path)
+                || "/api/ai-chat".equals(path)) {
             return "POST, OPTIONS";
         }
         return "POST, OPTIONS";

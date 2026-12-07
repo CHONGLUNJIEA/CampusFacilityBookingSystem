@@ -35,3 +35,11 @@ recommendation fallback.
 - `GET /api/ai-insights`
 - `GET /api/student?studentId=S001`
 - `POST /api/admin/credit` (`studentId`, `newScore`, optional `reason`)
+- `POST /api/attendance` (`bookingId`, `attendance`, optional `leaveTime`)
+- `POST /api/admin/delete-booking` (`bookingId`)
+- `POST /api/student/history/delete` (`studentId`, optional `index`)
+- `POST /api/ai-chat` (`question`) — AI booking assistant. All AI traffic goes
+  through `service.AIHelper.ask`, which reads `API_KEY`/`API_URL`/`MODEL` from
+  `config.txt` and appends every prompt/reply to `ai_log.txt`. If the key or
+  connection is unavailable, `AIServiceException` is caught and a clear
+  fallback reply is returned so the rest of the system keeps working.
