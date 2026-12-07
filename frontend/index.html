@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusFacilityBookingSystem</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Campus Booking home">CampusFacility<span>BookingSystem</span></a>
+    <div class="header-actions">
+      <button id="logout-button" class="text-button" hidden>Switch role / Logout</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="login-gate" class="login-card" aria-labelledby="login-title">
+      <p class="eyebrow">Smart campus facilities</p>
+      <h1 id="login-title">Book your space with confidence.</h1>
+      <p class="muted">Sign in to see the tools available for your role.</p>
+      <div class="role-tabs" role="tablist" aria-label="Login type">
+        <button class="role-tab active" data-login-role="student" role="tab" aria-selected="true">Student</button>
+        <button class="role-tab" data-login-role="admin" role="tab" aria-selected="false">Admin</button>
+      </div>
+      <form id="student-login-form" class="login-form">
+        <label for="student-id">Student ID</label>
+        <div class="input-action"><input id="student-id" maxlength="4" placeholder="e.g. S001" autocomplete="username" required><button class="primary" type="submit">Login as student</button></div>
+        <p class="form-note">Use an ID from S001 to S999.</p>
+      </form>
+      <form id="admin-login-form" class="login-form" hidden>
+        <label for="admin-password">Password</label>
+        <div class="input-action"><input id="admin-password" type="password" placeholder="Enter password" autocomplete="current-password" required><button class="primary" type="submit">Login as admin</button></div>
+      </form>
+      <p id="login-message" class="message" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section id="student-view" hidden aria-label="Student booking area">
+      <div class="welcome-row"><div><p class="eyebrow">Student portal</p><h1>Welcome back, <span id="student-name">Student</span>.</h1></div><button id="refresh-student" class="secondary">Refresh</button></div>
+      <div class="student-grid">
+        <article class="card profile-card"><p class="card-label">Credit score</p><div class="score-row"><strong id="credit-score">—</strong><span id="credit-status" class="score-status">Loading</span></div><p class="muted" id="credit-note">A credit score of 70 or above is required to make a booking.</p></article>
+        <article class="card history-card"><div class="card-heading"><div><p class="card-label">Credit history</p><h2>Recent changes</h2></div><button id="delete-history-button" class="secondary delete-all-button" type="button" hidden>Delete all</button></div><ul id="credit-history" class="history-list"><li class="empty-state">No credit activity yet.</li></ul></article>
+      </div>
+      <div class="content-grid">
+        <section class="card booking-card"><div class="card-heading"><div><p class="card-label">New booking</p><h2>Choose a facility and time</h2></div></div>
+          <form id="booking-form">
+            <div class="form-grid"><label>Facility<select id="facility-id" required></select></label><label>Date<input id="booking-date" type="date" required></label><label>Group size<input id="group-size" type="number" min="1" value="1" required></label></div>
+            <div class="availability-heading"><span>Hourly availability</span><small id="availability-summary">Choose a facility and date.</small></div>
+            <div id="availability-bar" class="availability-bar" aria-label="Hourly availability"></div>
+            <p class="form-note">Select one or more adjacent available hours. Occupied hours are locked.</p>
+            <div class="booking-footer"><span id="selected-time" class="selected-time">No time selected</span><button id="book-button" class="primary" type="submit" disabled>Confirm booking</button></div>
+          </form>
+          <p id="booking-message" class="message" role="alert" aria-live="polite"></p>
+        </section>
+        <section class="card my-bookings-card"><div class="card-heading"><div><p class="card-label">Your bookings</p><h2>Upcoming & past</h2></div></div><div id="student-bookings" class="booking-list"></div></section>
+      </div>
+    </section>
+
+    <section id="admin-view" hidden aria-label="Admin dashboard">
+      <div class="welcome-row"><div><p class="eyebrow">Administrator</p><h1>System overview</h1></div><button id="refresh-admin" class="secondary">Refresh dashboard</button></div>
+      <div id="stats-grid" class="stats-grid"></div>
+      <div class="content-grid admin-grid">
+        <section class="card attendance-card">
+          <div class="card-heading">
+            <h2 id="operations-heading" class="operations-heading">Operations & booking controls</h2>
+            <div id="selection-toolbar" class="selection-toolbar" hidden>
+              <button id="deselect-button" class="secondary deselect-button" type="button" title="Deselect all">✕<span id="selection-count">0 Selected</span></button>
+              <div class="toolbar-actions">
+                <button id="bulk-present-button" class="secondary" type="button">Mark Present</button>
+                <button id="bulk-absent-button" class="secondary" type="button">Mark absent</button>
+                <button id="bulk-delete-button" class="danger" type="button">Delete booking</button>
+              </div>
+            </div>
+          </div>
+          <p class="muted" id="operations-note">Tick bookings to select them. Bookings show as Present once the student checks in. Use "Mark absent" if the student did not attend, or record a late departure with the actual leaving time — a delay beyond 5 minutes deducts 1 credit per 3 minutes (max 10 per booking).</p><div id="admin-bookings" class="booking-list"></div><p id="attendance-message" class="message" role="alert" aria-live="polite"></p>
+        </section>
+        <section class="card credit-editor"><p class="card-label">Credit management</p><h2>Update a student score</h2><form id="credit-form"><div class="form-grid"><label>Student ID<input id="credit-student-id" maxlength="4" placeholder="S001" required></label><label>New score<input id="new-score" type="number" min="0" max="100" required></label></div><label>Reason<input id="credit-reason" maxlength="180" placeholder="Optional note for the credit history"></label><button class="primary" type="submit">Save credit score</button></form><p id="credit-message" class="message" role="alert" aria-live="polite"></p></section>
+      </div>
+    </section>
+  </main>
+  <template id="booking-template"><article class="booking-item"><div><strong class="booking-facility"></strong><p class="booking-details"></p></div><div class="booking-actions"><span class="booking-status"></span><button class="secondary checkin-button" type="button">Check in</button></div></article></template>
+  <div id="confirm-modal" class="confirm-modal" hidden>
+    <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirm-text">
+      <h3>Confirm deletion</h3>
+      <p id="confirm-text">Delete this booking?</p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="secondary" type="button">Cancel</button>
+        <button id="confirm-yes" class="danger" type="button">Yes, delete</button>
+      </div>
+    </div>
+  </div>
+  <div id="history-confirm-modal" class="confirm-modal" hidden>
+    <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="history-confirm-text">
+      <h3>Confirm deletion</h3>
+      <p id="history-confirm-text">Delete this credit history entry? This process is irreversible.</p>
+      <div class="confirm-actions">
+        <button id="history-confirm-cancel" class="secondary" type="button">Cancel</button>
+        <button id="history-confirm-yes" class="danger" type="button">Yes, delete</button>
+      </div>
+    </div>
+  </div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

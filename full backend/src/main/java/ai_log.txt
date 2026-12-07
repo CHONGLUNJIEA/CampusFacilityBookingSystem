@@ -1,0 +1,8 @@
+[2026-12-07T13:52:36.490407]
+PROMPT: Review these campus facility booking statistics and provide a concise, practical insight for the administrator: {"totalBookings":1,"checkedInCount":0,"checkedInPercentage":0.0,"noShowCount":0,"noShowPercentage":0.0,"peakHour":15,"facilityUsage":{"F02":1}}
+RESPONSE: FALLBACK: Unable to read config.txt.
+----------------------------------------
+[2026-12-07T14:03:47.543613]
+PROMPT: Review these campus facility booking statistics and provide a concise, practical insight for the administrator: {"totalBookings":1,"checkedInCount":0,"checkedInPercentage":0.0,"noShowCount":0,"noShowPercentage":0.0,"peakHour":15,"facilityUsage":{"F02":1}}
+RESPONSE: FALLBACK: Unable to read config.txt.
+----------------------------------------

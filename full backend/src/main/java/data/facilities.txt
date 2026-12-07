@@ -1,0 +1,4 @@
+"DISCUSSION_ROOM","F01","Discussion Room 1",6
+"DISCUSSION_ROOM","F02","Discussion Room 2",10
+"SPORTS_COURT","F03","Badminton Court 1",4
+"SPORTS_COURT","F04","Badminton Court 2",4
