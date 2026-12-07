@@ -367,7 +367,8 @@ public class BookingManager {
 
         for (int i = 0; i < bookingCount; i++) {
             Booking booking = bookings[i];
-            if ("CANCELLED_NO_SHOW".equals(booking.getStatus())) {
+            String status = booking.getStatus();
+            if ("CANCELLED_NO_SHOW".equals(status) || "ABSENT".equals(status)) {
                 noShowCount++;
                 continue;
             }
@@ -387,7 +388,7 @@ public class BookingManager {
                 hourlyCounts[hour]++;
             }
 
-            if ("CHECKED_IN".equals(booking.getStatus())) {
+            if ("CHECKED_IN".equals(status) || "PRESENT".equals(status)) {
                 checkedInCount++;
             }
         }
