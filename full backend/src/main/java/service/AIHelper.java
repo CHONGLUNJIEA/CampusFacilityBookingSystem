@@ -64,14 +64,26 @@ public class AIHelper {
                 }
             }
         } catch (IOException e) {
-            throw new AIServiceException("Unable to read config.txt.", e);
+            // config.txt is optional: environment variables can supply the
+            // AI configuration instead (useful for cloud deployments).
+        }
+
+        if (apiKey == null || apiKey.isEmpty()) {
+            apiKey = System.getenv("API_KEY");
+        }
+        if (apiUrl == null || apiUrl.isEmpty()) {
+            apiUrl = System.getenv("API_URL");
+        }
+        if (model == null || model.isEmpty()) {
+            model = System.getenv("MODEL");
         }
 
         if (apiKey == null || apiKey.isEmpty()
                 || apiUrl == null || apiUrl.isEmpty()
                 || model == null || model.isEmpty()) {
             throw new AIServiceException(
-                    "config.txt must define non-empty API_KEY, API_URL, and MODEL values.");
+                    "config.txt (or API_KEY, API_URL, MODEL environment variables) "
+                            + "must define non-empty values.");
         }
 
         try {
