@@ -7,6 +7,7 @@ import model.Bookable;
 import model.Booking;
 import model.DiscussionRoom;
 import model.Facility;
+import model.LabEquipment;
 import model.SportsCourt;
 import model.Student;
 import storage.FileStorageManager;
@@ -681,6 +682,10 @@ public class BookingManager {
         }
         if (findFacilityById("F04") == null) {
             addFacility(new SportsCourt("F04", "Badminton Court 2", 4));
+            changed = true;
+        }
+        if (findFacilityById("F05") == null) {
+            addFacility(new LabEquipment("F05", "Oscilloscope Workstation 1", 2));
             changed = true;
         }
         return changed;
